@@ -129,5 +129,4 @@ python speed_test/speed_bot.py report     # results so far
 Raw data (about 180 MB of signals and price paths) is not included. The scripts download fresh data.
 
 ## Disclaimer
-Research and education only. Paper trading, not financial advice. Built with help from an AI assistant
-(Claude) for the code and analysis.
+Research and education only. Paper trading, not financial advice. 
