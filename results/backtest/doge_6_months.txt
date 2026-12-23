@@ -1,0 +1,197 @@
+========================================================================================================
+KALSHI DOGE 15 MIN BACKTEST   made 2026-12-13 18:19
+Data: Kalshi DOGE history (1 minute prices, with in-minute high/low), 17038 windows, Jun 16 15:30 to Dec 13 14:30
+Rules: $10 per trade, 1c slippage on market orders, Kalshi fees, one trade per window per strategy
+Windows that settled YES: 50%.  Typical spread: 1c
+Bot 3's dollar gaps are scaled to DOGE as a % of price (BTC $60,000 = $22).
+========================================================================================================
+
+1. THE BOTS' STRATEGIES (market orders: pay the ask + 1c)
+
+  strategy                   trades   win  price  ROI/trade                P&L  1st half  2nd half  Sharpe   max DD   verdict
+  orig_80 (bots 1+2)           4582   86%   0.88      -3.1% ±1.1%   -$1,353.10  -$996.15  -$356.95   -7.52$1,402.34   loses money
+  cap_90                       3612   85%   0.87      -3.0% ±1.3%   -$1,068.43  -$751.65  -$316.78   -6.08$1,135.85   loses money
+  stop_55                      4582   83%   0.88      -3.5% ±1.1%   -$1,520.15-$1,002.98  -$517.17   -8.84$1,576.38   loses money
+  late_85                      1736   88%   0.90      -3.6% ±1.7%     -$590.49  -$252.42  -$338.07   -5.93  $625.49   loses money
+  fair_value                  10391   32%   0.31      -3.3% ±4.8%   -$3,688.78-$2,979.06  -$709.72   -1.74$6,038.25   could be luck
+  bot3 main                    7217   69%   0.70      -3.1% ±1.6%   -$2,180.88  -$859.28-$1,321.60   -5.89$2,191.22   loses money
+  bot3 early                   8077   68%   0.68      -2.1% ±1.5%   -$1,698.94  -$474.35-$1,224.59   -4.09$1,766.51   loses money
+  bot3 late                    2925   71%   0.70      -0.1% ±2.5%      -$26.60  -$394.74   $368.14   -0.11  $461.43   could be luck
+  OLD orig_80 no cap          12108   93%   0.94      -1.9% ±0.5%   -$2,182.38-$1,495.13  -$687.25  -10.25$2,192.43   loses money
+  AUTO (bot 2)                  134   57%   0.64     -16.9% ±22.2%    -$229.67  -$229.67     $0.00   -1.23  $338.97   could be luck
+
+  price = average price paid (after slippage).  1st/2nd half = P&L in each half of the
+  period: a real edge should make money in both.
+
+========================================================================================================
+2. WHERE KALSHI'S PRICES WERE WRONG
+
+Profit per contract in cents if you bought EVERY time that side cost this much,
+after 1c slippage and fees (count in brackets). * = bigger than luck would explain.
+Positive = that side won more often than its price said. That is where an edge would be.
+
+  side price          min 2        min 5        min 8       min 10       min 11       min 12       min 13       min 14
+  1 to 10c       -3.9 (112)   -3.3*(1k)   -3.5*(4k)   -2.6*(6k)   -2.2*(7k)   -1.9*(7k)   -1.7*(6k)   -2.0*(4k)
+  10 to 25c      -2.3*(2k)   -3.4*(5k)   -3.2*(5k)   -4.2*(4k)   -3.4*(3k)   -3.3*(3k)   -2.2*(2k)   -3.5*(1k)
+  25 to 40c      -3.6*(7k)   -3.5*(6k)   -4.1*(4k)   -3.4*(3k)   -4.2*(2k)   -4.6*(2k)   -4.3*(1k)   +0.7 (695)
+  40 to 60c      -3.9*(13k)   -3.4*(8k)   -4.0*(5k)   -4.1*(3k)   -4.2*(3k)   -3.8*(2k)   -3.3*(1k)   -5.0*(802)
+  60 to 75c      -3.0*(8k)   -4.1*(6k)   -3.1*(4k)   -3.7*(3k)   -3.4*(2k)   -2.9*(1k)   -4.1*(1k)   -9.5*(640)
+  75 to 85c      -3.6*(2k)   -3.2*(4k)   -3.4*(3k)   -2.2*(2k)   -2.0*(2k)   -3.1*(1k)   -5.1*(1k)   -2.3 (615)
+  85 to 90c      -4.3*(528)   -2.0*(1k)   -2.0*(2k)   -1.6 (1k)   -3.1*(1k)   -3.5*(1k)   -3.1*(880)   -3.5*(455)
+  90 to 93c      -0.1 (132)   +0.2 (1k)   +0.8 (1k)   -1.7*(1k)   -2.6*(1k)   -1.7*(1k)   -4.0*(974)   -4.2*(470)
+  93 to 96c      +2.2 ( 43)   -1.3 (525)   -0.3 (1k)   -0.4 (1k)   -1.6*(1k)   -2.3*(1k)   -2.7*(1k)   -2.9*(590)
+  96 to 100c              .   +1.4*(242)   -0.1 (2k)   -0.2 (4k)   -0.1 (4k)   -0.5*(4k)   -0.6*(4k)   -0.7*(2k)
+
+========================================================================================================
+3. BREAKDOWNS
+
+By price paid  (P&L / trades)
+  strategy                            <50c        50-80c        80-85c        85-90c        90-93c        93-96c          96c+
+  orig_80 (bots 1+2)                     .             .  -$101.27/683 -$661.14/2028 -$470.13/1705  -$121.30/164       $0.74/2
+  cap_90                                 .             .  -$103.54/701 -$685.29/2095  -$279.60/816             .             .
+  stop_55                                .             .   -$71.66/683 -$808.47/2028 -$520.64/1705  -$120.12/164       $0.74/2
+  late_85                                .             .             .   -$23.50/540 -$523.24/1068   -$44.49/126       $0.74/2
+  fair_value                -$4,389.78/8217  $533.37/1666    $52.17/186    $98.40/204    $17.06/118             .             .
+  bot3 main                    $162.03/138-$1,994.48/6311  -$348.43/768             .             .             .             .
+  bot3 early                   $248.84/135-$1,755.88/7371  -$191.90/571             .             .             .             .
+  bot3 late                    $172.05/111 -$108.10/2397   -$90.55/417             .             .             .             .
+  OLD orig_80 no cap                     .             .   -$91.14/626 -$638.22/1852 -$414.61/1693 -$387.56/1895 -$650.85/6042
+  AUTO (bot 2)                 -$132.96/44    -$18.00/14     -$13.84/4    -$27.11/21    -$31.30/47      -$6.46/4             .
+
+By minute of the window  (P&L / trades)
+  strategy                             0-4           5-9        min 10        min 11        min 12        min 13        min 14
+  orig_80 (bots 1+2)                     .             .             .             . -$652.46/2626 -$440.76/1380  -$259.88/576
+  cap_90                                 .             .             .             . -$496.29/2019 -$358.66/1133  -$213.48/460
+  stop_55                                .             .             .             . -$760.78/2626 -$499.49/1380  -$259.88/576
+  late_85                                .             .             .             .             . -$348.72/1203  -$241.77/533
+  fair_value                             .             .-$5,752.76/6482$1,933.52/2270-$1,177.78/1082 $1,308.24/557             .
+  bot3 main                              .-$2,225.33/6908   $173.92/164   -$102.88/81    -$26.59/64             .             .
+  bot3 early                -$1,898.31/7285   $199.37/792             .             .             .             .             .
+  bot3 late                              .             .    $5.81/1741  -$129.29/767    $96.88/417             .             .
+  OLD orig_80 no cap                     .             .             .             .-$1,363.63/8812 -$482.44/2069 -$336.31/1227
+  AUTO (bot 2)                           .             .   -$191.48/41    -$15.52/15    -$69.34/25     $87.48/40    -$40.80/13
+
+By time of day (this computer's time zone)  (P&L / trades)
+  strategy                          00-04h        04-08h        08-12h        12-16h        16-20h        20-24h
+  orig_80 (bots 1+2)          -$124.20/752  -$304.22/750  -$216.50/761  -$236.63/781  -$209.65/749  -$261.90/789
+  cap_90                       -$95.94/601  -$309.66/601  -$193.51/627   -$97.03/595   -$88.03/584  -$284.26/604
+  stop_55                     -$150.69/752  -$320.60/750  -$278.34/761  -$271.08/781  -$250.65/749  -$248.79/789
+  late_85                      -$45.44/297  -$122.59/289  -$122.63/286  -$157.29/304  -$103.32/275   -$39.22/285
+  fair_value                -$1,639.46/1723  $455.47/1700 -$850.42/1775  $276.50/1770  $253.55/1664-$2,184.42/1759
+  bot3 main                  -$438.49/1109 -$506.85/1176 -$393.01/1244 -$205.68/1252 -$589.03/1189  -$47.82/1247
+  bot3 early                 -$307.50/1267 -$329.23/1357 -$329.43/1374 -$177.46/1390 -$325.26/1345 -$230.06/1344
+  bot3 late                     $50.94/443  -$302.74/504   -$51.17/541     $4.89/459   -$17.39/493   $288.87/485
+  OLD orig_80 no cap         -$169.90/1926 -$448.05/1979 -$360.10/2011 -$490.87/2075 -$363.87/2031 -$349.59/2086
+  AUTO (bot 2)                  -$27.91/20    -$77.23/21   -$121.30/25      $3.35/26    -$27.35/20     $20.77/22
+
+By side  (P&L / trades)
+  strategy                             YES            NO
+  orig_80 (bots 1+2)         -$717.32/2284 -$635.78/2298
+  cap_90                     -$519.29/1738 -$549.14/1874
+  stop_55                    -$723.22/2284 -$796.94/2298
+  late_85                     -$325.59/884  -$264.90/852
+  fair_value                  $474.93/3153-$4,163.71/7238
+  bot3 main                 -$1,172.21/3074-$1,008.67/4143
+  bot3 early                 -$809.11/3588 -$889.83/4489
+  bot3 late                  -$221.12/1063  $194.52/1862
+  OLD orig_80 no cap        -$1,088.14/5981-$1,094.24/6127
+  AUTO (bot 2)                   -$1.44/49   -$228.23/85
+
+========================================================================================================
+4. SETTINGS SWEEP (market orders)
+
+314 settings.  TRAIN = 11926 windows, Jun 16 15:30 to Oct 20 17:30
+               TEST  = 5112 windows, Oct 20 17:30 to Dec 13 14:30
+
+Best 10 on TRAIN (how they were picked):
+  setting                                      trades   win  price ROI/trade                P&L   verdict
+  model min5 edge12 max91c                       5265   37%   0.32    +12.5% ±5.9%    $6,849.55   looks real
+  model min5 edge12 max80c                       5232   36%   0.32    +12.5% ±6.0%    $6,808.66   looks real
+  model min8 edge12 max91c                       4487   33%   0.30    +11.8% ±7.0%    $5,548.15   looks real
+  model min8 edge12 max80c                       4469   33%   0.29    +11.8% ±7.0%    $5,504.24   looks real
+  model min10 edge12 max91c                      3773   32%   0.28    +12.0% ±8.1%    $4,744.68   looks real
+  model min10 edge12 max80c                      3755   31%   0.28    +12.0% ±8.1%    $4,701.29   looks real
+  model min12 edge12 max91c                      2674   30%   0.26    +15.5% ±11.2%   $4,367.27   looks real
+  model min12 edge12 max80c                      2662   29%   0.26    +15.4% ±11.2%   $4,334.52   looks real
+  model min12 edge8 max80c                       3785   28%   0.26     +2.9% ±8.5%    $1,111.93   could be luck
+  model min12 edge8 max91c                       3865   29%   0.27     +2.8% ±8.3%    $1,105.17   could be luck
+
+Same 10 on TEST (days they never saw, the honest number):
+  setting                                      trades   win  price ROI/trade                P&L   verdict
+  model min5 edge12 max91c                       2591   39%   0.34    +13.5% ±7.3%    $3,618.90   looks real
+  model min5 edge12 max80c                       2578   39%   0.33    +13.6% ±7.3%    $3,620.45   looks real
+  model min8 edge12 max91c                       2213   36%   0.31    +13.7% ±11.3%   $3,146.01   looks real
+  model min8 edge12 max80c                       2202   36%   0.31    +13.7% ±11.4%   $3,138.93   looks real
+  model min10 edge12 max91c                      1847   34%   0.30    +11.0% ±13.5%   $2,123.31   could be luck
+  model min10 edge12 max80c                      1837   33%   0.29    +11.1% ±13.5%   $2,119.31   could be luck
+  model min12 edge12 max91c                      1267   31%   0.28    +12.9% ±19.1%   $1,720.37   could be luck
+  model min12 edge12 max80c                      1255   30%   0.27    +13.0% ±19.3%   $1,713.10   could be luck
+  model min12 edge8 max80c                       1806   28%   0.27     +0.4% ±14.5%      $65.25   could be luck
+  model min12 edge8 max91c                       1858   30%   0.29     +0.5% ±14.1%      $92.29   could be luck
+
+  10 of 10 stayed profitable on TEST. If TEST is much worse than TRAIN, the 'best' settings were mostly luck.
+
+Suggested settings (best TRAIN result per type that also made money on TEST):
+  rule      nothing in the top 25 made money on TEST
+  model     model min5 edge12 max91c
+            TEST: 2591 trades, $3,618.90, verdict: looks real
+            {"kind": "model", "start_min": 5, "min_left": 60, "edge": 0.12, "max_price": 0.91}
+  momentum  momentum min10-13 $40 0.00% 32-80c
+            TEST: 936 trades, $173.92, verdict: could be luck
+            {"kind": "momentum", "start_min": 10, "end_min": 13, "gap": 40, "move": 0.0, "floor": 0.32, "ceiling": 0.8, "sit_out": 0}
+
+========================================================================================================
+5. LIMIT ORDERS (post a bid and wait: no slippage, 0.0175 maker fee)
+
+Two fill rules, because you can't see your place in the line of bids:
+  likely = filled once the best bid drops below yours (your price level got used up)
+  strict = filled only once the price falls 2c past your bid (worst case)
+The truth is somewhere in between. Columns below use the likely rule unless marked strict.
+
+  strategy                     posted  filled  fill %   win  price  ROI/trade                 P&L   verdict          strict P&L   strict verdict
+  LIMIT fav 60-80% min 1-9      16677   15235     91%   65%   0.66      -2.3% ±1.2%    -$3,399.15   loses money      -$5,490.93   loses money (14511 fills)
+  LIMIT fav 80-96% min 1-9      12372   10858     88%   83%   0.84      -0.8% ±0.9%      -$845.76   could be luck    -$1,961.51   loses money (10017 fills)
+  LIMIT fav 90-96% min 1-9       6821    5572     82%   93%   0.92      +0.9% ±0.8%       $483.32   looks real         -$195.98   could be luck (4548 fills)
+  LIMIT orig_80 min 12           2686    2200     82%   84%   0.85      -1.9% ±1.9%      -$405.42   loses money        -$677.16   loses money (2028 fills)
+  LIMIT fav 90-95% min 12-13     3380    2785     82%   91%   0.92      -1.0% ±1.2%      -$261.20   could be luck      -$720.87   loses money (2148 fills)
+  LIMIT both sides min 2        34076   32027     94%   48%   0.49      -3.1% ±1.3%    -$9,671.69   loses money     -$16,827.35   loses money (30849 fills)
+
+Limit order sweep (likely fill rule)
+
+112 settings.  TRAIN = 11926 windows, Jun 16 15:30 to Oct 20 17:30
+               TEST  = 5112 windows, Oct 20 17:30 to Dec 13 14:30
+
+Best 10 on TRAIN (how they were picked):
+  setting                                      trades   win  price ROI/trade                P&L   verdict
+  LIMIT fav 80%-90% min5-10 +1c cancel2m         6688   85%   0.84     +1.5% ±1.0%      $955.45   looks real
+  LIMIT fav 80%-90% min5-10 +1c cancel5m         6829   85%   0.84     +1.4% ±1.0%      $939.00   looks real
+  LIMIT fav 80%-90% min5-10 +1c                  6858   85%   0.84     +1.3% ±1.0%      $899.41   looks real
+  LIMIT fav 55%-70% min1-5 +1c cancel5m         10267   62%   0.61     +0.8% ±1.6%      $787.08   could be luck
+  LIMIT fav 90%-96% min5-10 +1c                  4254   94%   0.92     +1.9% ±0.8%      $779.54   looks real
+  LIMIT fav 55%-70% min1-5 +1c cancel2m         10100   62%   0.61     +0.8% ±1.6%      $773.66   could be luck
+  LIMIT fav 90%-96% min5-10 +1c cancel5m         4231   94%   0.92     +1.9% ±0.8%      $771.32   looks real
+  LIMIT fav 90%-96% min5-10 +1c cancel2m         4088   94%   0.92     +1.9% ±0.8%      $745.79   looks real
+  LIMIT fav 55%-70% min1-5 +1c                  10356   62%   0.61     +0.7% ±1.6%      $738.79   could be luck
+  LIMIT fav 90%-96% min5-10                      3994   93%   0.92     +1.8% ±0.9%      $673.94   looks real
+
+Same 10 on TEST (days they never saw, the honest number):
+  setting                                      trades   win  price ROI/trade                P&L   verdict
+  LIMIT fav 80%-90% min5-10 +1c cancel2m         2651   82%   0.84     -2.2% ±1.8%     -$566.03   loses money
+  LIMIT fav 80%-90% min5-10 +1c cancel5m         2720   83%   0.84     -2.2% ±1.7%     -$575.80   loses money
+  LIMIT fav 80%-90% min5-10 +1c                  2734   83%   0.84     -2.2% ±1.7%     -$574.29   loses money
+  LIMIT fav 55%-70% min1-5 +1c cancel5m          4307   59%   0.61     -5.1% ±2.4%   -$2,128.95   loses money
+  LIMIT fav 90%-96% min5-10 +1c                  1543   91%   0.92     -0.9% ±1.6%     -$139.08   could be luck
+  LIMIT fav 55%-70% min1-5 +1c cancel2m          4208   59%   0.61     -5.2% ±2.5%   -$2,140.07   loses money
+  LIMIT fav 90%-96% min5-10 +1c cancel5m         1532   91%   0.92     -0.9% ±1.6%     -$126.89   could be luck
+  LIMIT fav 90%-96% min5-10 +1c cancel2m         1446   91%   0.92     -0.9% ±1.6%     -$122.88   could be luck
+  LIMIT fav 55%-70% min1-5 +1c                   4348   59%   0.61     -5.0% ±2.4%   -$2,113.48   loses money
+  LIMIT fav 90%-96% min5-10                      1540   91%   0.92     -0.9% ±1.6%     -$141.47   could be luck
+
+  0 of 10 stayed profitable on TEST. If TEST is much worse than TRAIN, the 'best' settings were mostly luck.
+
+Suggested settings (best TRAIN result per type that also made money on TEST):
+  favorite  nothing in the top 25 made money on TEST
+  both      nothing in the top 25 made money on TEST
+
+========================================================================================================
+Send this report (and the trades .csv for deeper digging) to Claude.

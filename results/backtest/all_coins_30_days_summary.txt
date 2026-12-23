@@ -1,0 +1,30 @@
+========================================================================================================
+ALL COINS SIDE BY SIDE   made 2026-12-13 14:25   (30 days asked for)
+Each cell: P&L / trades, then the verdict: real = looks real, luck = could be luck,
+loses = loses money, few = too few trades. LIMIT rows: likely fill rule, then STRICT rows.
+========================================================================================================
+                                              BTC                ETH                SOL               DOGE                XRP               HYPE
+  windows                                    2848               2847               2845               2848               2848               2848
+  typical spread                               1c                 1c                 1c                 1c                 1c                 1c
+  orig_80 (bots 1+2)           -$242.31/817 loses  -$205.87/808 luck  -$209.21/816 luck   -$61.53/831 luck  -$160.67/752 luck  -$104.40/759 luck
+  cap_90                       -$275.25/730 loses -$213.59/689 loses  -$163.31/695 luck   -$47.43/708 luck  -$132.89/647 luck   -$38.69/627 luck
+  stop_55                      -$218.09/817 loses -$253.61/808 loses -$211.39/816 loses   -$50.50/831 luck -$186.98/752 loses  -$163.44/759 luck
+  late_85                        -$42.07/292 luck -$146.36/277 loses   -$63.28/274 luck  -$102.15/310 luck   -$70.88/299 luck   -$47.92/267 luck
+  fair_value                  -$1,679.35/1238 loses-$2,305.83/1537 loses -$468.70/1385 luck  $993.30/1832 luck-$2,227.06/1402 loses$1,150.60/1465 luck
+  bot3 main                   -$604.78/1278 loses-$673.68/1218 loses -$416.86/1264 luck -$455.37/1243 luck-$757.39/1229 loses-$609.52/1244 loses
+  bot3 early                  -$677.04/1348 loses-$719.21/1330 loses-$915.11/1322 loses-$811.43/1314 loses-$999.54/1306 loses-$1,033.52/1315 loses
+  bot3 late                    -$375.06/549 loses  -$218.06/579 luck -$320.44/616 loses   $205.02/626 luck  -$173.12/592 luck  -$126.98/631 luck
+  OLD orig_80 no cap          -$324.93/2013 loses-$263.01/1930 loses-$362.61/1947 loses -$209.83/1934 luck -$172.88/1881 luck-$246.13/1813 loses
+  AUTO (bot 2)                 -$508.10/193 loses  -$490.16/646 luck  -$134.11/663 luck  $749.79/1810 luck   -$14.78/109 luck$1,062.90/1389 luck
+  LIMIT fav 60-80% min 1-9    -$932.25/2616 loses -$602.66/2614 luck-$1,368.95/2620 loses-$1,517.32/2651 loses-$1,382.02/2645 loses-$1,470.80/2668 loses
+  LIMIT fav 80-96% min 1-9      -$97.52/1670 luck  $130.08/1805 luck -$321.25/1770 luck-$385.23/1752 loses-$450.60/1847 loses -$191.92/1856 luck
+  LIMIT fav 90-96% min 1-9       -$32.79/776 luck   -$29.34/828 luck  -$156.20/827 luck -$223.46/830 loses   -$20.41/870 luck    $49.81/907 luck
+  LIMIT orig_80 min 12           -$95.23/422 luck    $58.34/425 luck    -$9.70/435 luck    $55.51/413 luck   -$21.53/395 luck    $18.36/410 luck
+  LIMIT fav 90-95% min 12-13      $84.33/464 luck    $41.47/458 luck   -$69.09/462 luck   -$58.01/468 luck   -$60.51/475 luck   -$31.75/441 luck
+  LIMIT both sides min 2       -$580.35/5434 luck-$1,000.52/5456 luck -$446.82/5456 luck   $13.12/5466 luck -$916.31/5466 luck -$600.93/5465 luck
+  LIMIT fav 60-80% min  strict-$1,263.29/2490 loses-$927.71/2491 loses-$1,583.40/2507 loses-$1,817.73/2544 loses-$1,680.69/2535 loses-$1,606.80/2570 loses
+  LIMIT fav 80-96% min  strict -$216.67/1541 luck  -$21.96/1691 luck-$470.86/1642 loses-$531.32/1634 loses-$603.91/1715 loses-$386.84/1715 loses
+  LIMIT fav 90-96% min  strict  -$118.79/640 luck  -$115.68/702 luck -$228.45/693 loses -$311.02/705 loses  -$105.56/722 luck   -$62.47/748 luck
+  LIMIT orig_80 min 12 strict   -$137.68/394 luck     $2.68/391 luck   -$56.98/406 luck    $11.38/387 luck   -$44.97/380 luck   -$16.15/390 luck
+  LIMIT fav 90-95% min  strict    $25.53/387 luck   -$15.65/381 luck  -$120.44/393 luck  -$112.11/383 luck  -$120.47/394 luck   -$81.32/375 luck
+  LIMIT both sides min  strict-$1,826.10/5243 loses-$2,108.72/5280 loses-$1,495.39/5272 luck-$1,180.18/5285 luck-$1,783.73/5301 loses-$1,570.53/5326 luck
