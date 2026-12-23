@@ -1,0 +1,16 @@
+# data the scripts download or create
+history*/
+bot_data/
+bot3_data/
+speed_data/
+backtest_report*.txt
+backtest_trades*.csv
+backtest_summary.txt
+paper_state.json
+paper_trades.csv
+*.log
+# never commit keys
+*.key
+*.pem
+.env
+__pycache__/
